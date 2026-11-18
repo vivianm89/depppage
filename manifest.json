@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "DeepTrace",
+  "version": "0.1.0",
+  "description": "Student prototype for AI-generated image detection.",
+  "action": {
+    "default_title": "DeepTrace",
+    "default_popup": "popup.html"
+  }
+}
