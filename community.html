@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Community | Market Mate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F4D3A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Market Mate"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"></head>
+
+<body>
+
+<header class="wrap">
+  <nav class="site-nav">
+    <a class="brand" href="index.html">
+      <img src="market-mate-logo.png" alt="Market Mate logo">
+      <span>Market Mate</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="markets.html">Markets</a>
+      <a href="producers.html">Producers</a>
+      <a href="seasonal.html">Seasonal</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="community.html">Community</a>
+      <a href="events.html">Events</a>
+    </div>
+
+    <a class="btn nav-cta" href="#shareNotice">Share something</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div class="page-intro community-page-intro">
+    <div class="eyebrow">Made by the community</div>
+    <h1>Community Noticeboard</h1>
+    <p>
+      Share local food events, recommend a producer, suggest a market or leave a food tip
+      for other people in the community.
+    </p>
+  </div>
+
+  <section class="noticeboard-section">
+
+    <div class="noticeboard-heading">
+      <div>
+        <h2>What people are sharing</h2>
+        <p class="sub">New posts appear as sticky notes on the board.</p>
+      </div>
+
+      <a class="btn" href="#shareNotice">Add a note</a>
+    </div>
+
+    <div class="cork-frame">
+      <div class="cork-board" id="communityBoard" aria-live="polite"></div>
+    </div>
+
+  </section>
+
+
+  <section class="noticeboard-share" id="shareNotice">
+
+    <div class="noticeboard-share-copy">
+      <div class="eyebrow">Add to the board</div>
+      <h2>Share something local.</h2>
+      <p>
+        The noticeboard is for small community contributions: an event people should know
+        about, a producer you recommend, a market suggestion, a recipe tip or a local food story.
+      </p>
+
+      <div class="noticeboard-examples">
+        <span>📅 Event</span>
+        <span>🌱 Producer</span>
+        <span>🧺 Market</span>
+        <span>🍲 Food tip</span>
+        <span>💬 Community story</span>
+      </div>
+    </div>
+
+    <form class="community-form noticeboard-form" id="noticeboardForm">
+
+      <label>
+        Your name
+        <input id="noticeName" maxlength="35" required placeholder="First name">
+      </label>
+
+      <label>
+        What are you sharing?
+        <select id="noticeType" required>
+          <option value="Event">Event</option>
+          <option value="Producer">Producer recommendation</option>
+          <option value="Market">Market suggestion</option>
+          <option value="Food tip">Food tip</option>
+          <option value="Community">Community story</option>
+        </select>
+      </label>
+
+      <label>
+        Your note
+        <textarea
+          id="noticeText"
+          maxlength="180"
+          rows="5"
+          required
+          placeholder="Keep it short, friendly and useful."
+        ></textarea>
+      </label>
+
+      <button class="btn" type="submit">Pin to noticeboard</button>
+
+      <p class="form-note">
+        Prototype: your note is saved only in this browser.
+      </p>
+
+    </form>
+
+  </section>
+
+</main>
+
+<footer>
+  <b>Market Mate</b>
+  <p>Local food, shared by local people.</p>
+</footer>
+
+<script src="script.js"></script><script src="pwa.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Recipes | Market Mate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F4D3A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Market Mate"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"></head>
+
+<body>
+
+  <div class="wrap">
+
+    <!-- NAVIGATION -->
+    <nav class="site-nav"><a class="brand" href="index.html"><img src="market-mate-logo.png" alt="Market Mate logo"><span>Market Mate</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div class="links"><a href="index.html">Home</a><a href="markets.html">Markets</a><a href="producers.html">Producers</a><a href="seasonal.html">Seasonal</a><a href="recipes.html" class="active">Recipes</a><a href="community.html">Community</a><a href="events.html">Events</a></div><a class="btn nav-cta" href="markets.html">Find a market</a></nav>
+
+
+    <!-- PAGE INTRO -->
+    <main>
+
+      <div class="page-intro">
+
+        <div class="eyebrow">
+          Cook with what you find
+        </div>
+
+        <h1>
+          Recipes
+        </h1>
+
+        <p class="lead">
+          Simple recipe ideas using local and seasonal ingredients.
+        </p>
+
+      </div>
+
+
+      <!-- SEARCH AND FILTER -->
+      <div class="filters">
+
+        <input
+          class="search"
+          id="recipeSearch"
+          type="text"
+          placeholder="Search recipes or ingredients..."
+        >
+
+        <select id="recipeFilter">
+
+          <option value="all">
+            All recipes
+          </option>
+
+          <option value="quick">
+            Quick
+          </option>
+
+          <option value="family">
+            Family
+          </option>
+
+          <option value="vegetarian">
+            Vegetarian
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- RECIPES ARE CREATED HERE BY JAVASCRIPT -->
+      <section
+        class="recipe-grid"
+        id="recipeGrid"
+      ></section>
+
+
+      <section class="community-share-section">
+        <div class="section-title">
+          <div>
+            <div class="eyebrow">From the community</div>
+            <h2>Share a family recipe</h2>
+            <p class="sub">Share a recipe, food tradition or dish from your culture with other Market Mate users.</p>
+          </div>
+        </div>
+
+        <div class="share-recipe-layout">
+          <form class="community-form" id="recipeShareForm">
+            <label>Recipe name
+              <input id="sharedRecipeName" required maxlength="70" placeholder="e.g. Portuguese caldo verde">
+            </label>
+            <label>Where is it from?
+              <input id="sharedRecipeOrigin" required maxlength="60" placeholder="Family, place or culture">
+            </label>
+            <label>Tell us about it
+              <textarea id="sharedRecipeStory" required maxlength="300" rows="4" placeholder="Why is this recipe special to you?"></textarea>
+            </label>
+            <button class="btn" type="submit">Share recipe</button>
+            <p class="form-note">Prototype: shared recipes are saved only in this browser.</p>
+          </form>
+
+          <div>
+            <h3 class="community-subheading">Community recipes</h3>
+            <div class="community-posts" id="communityRecipeList"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <b>
+      Market Mate
+    </b>
+
+    <p>
+      Cook with what is local and seasonal.
+    </p>
+
+  </footer>
+
+
+  <script src="script.js"></script><script src="pwa.js" defer></script>
+
+</body>
+</html>

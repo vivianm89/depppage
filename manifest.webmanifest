@@ -1,0 +1,47 @@
+{
+  "name": "Market Mate",
+  "short_name": "Market Mate",
+  "description": "Local markets, producers, seasonal food and community.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F0E3",
+  "theme_color": "#1F4D3A",
+  "categories": [
+    "food",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Markets",
+      "url": "markets.html"
+    },
+    {
+      "name": "Recipes",
+      "url": "recipes.html"
+    },
+    {
+      "name": "Community",
+      "url": "community.html"
+    }
+  ]
+}

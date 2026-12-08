@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Mate | App preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--cream:#F6F0E3;--paper:#FFFCF5;--green:#1F4D3A;--sage:#DDE8D3;--orange:#E4572E;--gold:#F2C14E;--ink:#1B2B21}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 15px 'DM Sans',system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 18% 20%,#EAF3E2 0 28%,transparent 29%),radial-gradient(circle at 85% 80%,#F8E3A3 0 22%,transparent 23%),var(--sage);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.bar h1{font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--green);margin:0 6px 0 0}
+.chips{display:flex;gap:8px}
+.chips button,.home{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:8px 16px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.home{border-color:transparent;background:var(--paper)}
+.chips button:focus-visible,.home:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fit{position:relative}
+.scaler{transform-origin:top left;position:absolute;left:0;top:0}
+.phone{width:calc(var(--w) + 24px);padding:12px;background:#15201A;border-radius:calc(var(--r) + 12px);box-shadow:0 0 0 2px #3A4A40,0 30px 60px rgba(31,77,58,.35)}
+.screen{width:var(--w);height:var(--h);border-radius:var(--r);overflow:hidden;background:var(--paper);display:flex;flex-direction:column;position:relative}
+.status{height:var(--sb);background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:700 15px 'DM Sans',sans-serif;flex:none;position:relative}
+.island{position:absolute;left:50%;top:10px;width:110px;height:30px;border-radius:20px;background:#15201A;transform:translateX(-50%);display:none}
+.is-iphone .island{display:block}
+.camera{position:absolute;left:50%;top:12px;width:12px;height:12px;border-radius:50%;background:#15201A;transform:translateX(-50%);display:none}
+.is-android .camera{display:block}
+.sys{display:flex;gap:6px;align-items:center}.sys svg{height:13px;fill:var(--ink)}
+iframe{flex:1;width:100%;border:0;background:var(--cream)}
+.homebar{height:22px;background:var(--paper);flex:none;display:grid;place-items:center}
+.homebar i{width:120px;height:5px;border-radius:3px;background:var(--ink);opacity:.85}
+.note{font-size:13px;color:#4A5A4F;margin:0;text-align:center;max-width:460px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Market Mate app</h1>
+  <div class="chips" role="group" aria-label="Device">
+    <button type="button" data-d="iphone" aria-pressed="true">iPhone</button>
+    <button type="button" data-d="android" aria-pressed="false">Android</button>
+    <button type="button" data-d="se" aria-pressed="false">Small phone</button>
+  </div>
+  <button class="home" type="button" id="goHome">Back to home</button>
+</div>
+
+<div class="fit" id="fit">
+  <div class="scaler" id="scaler">
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="status"><span id="clock">9:41</span><span class="island"></span><span class="camera"></span>
+          <span class="sys" aria-hidden="true">
+            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="#1B2B21"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="24" y="4" width="2" height="4" rx="1"/></svg>
+          </span>
+        </div>
+        <iframe id="appFrame" src="index.html" title="Market Mate app"></iframe>
+        <div class="homebar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Preview only. On a real phone, open the site in your browser and add it to your home screen.</p>
+
+<script>
+if(innerWidth<=600) location.replace('index.html'); // already on a phone: show the real app
+const devices={iphone:{w:393,h:852,r:52,sb:50,cls:'is-iphone'},android:{w:412,h:892,r:34,sb:40,cls:'is-android'},se:{w:375,h:667,r:26,sb:28,cls:''}};
+const $=id=>document.getElementById(id),phone=$('phone'),scaler=$('scaler'),fit=$('fit'),frame=$('appFrame');
+let cur='iphone';
+function layout(){
+  const d=devices[cur],pw=d.w+24,ph=d.h+24;
+  const s=Math.min(1,(innerHeight-150)/ph,(innerWidth-40)/pw);
+  scaler.style.transform='scale('+s+')';
+  fit.style.width=pw*s+'px';fit.style.height=ph*s+'px';
+}
+function apply(k){
+  cur=k;const d=devices[k];
+  phone.style.setProperty('--w',d.w+'px');phone.style.setProperty('--h',d.h+'px');
+  phone.style.setProperty('--r',d.r+'px');phone.style.setProperty('--sb',d.sb+'px');
+  phone.className='phone '+d.cls;
+  document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===k));
+  layout();
+}
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>apply(b.dataset.d));
+$('goHome').onclick=()=>{frame.src='index.html'};
+addEventListener('resize',layout);
+const t=()=>{const n=new Date();$('clock').textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')};t();setInterval(t,30000);
+apply('iphone');
+</script>
+</body>
+</html>

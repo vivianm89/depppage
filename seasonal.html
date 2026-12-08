@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seasonal Food | Market Mate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F4D3A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Market Mate"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"></head>
+
+<body>
+
+<header class="wrap">
+  <nav class="site-nav">
+    <a class="brand" href="index.html">
+      <img src="market-mate-logo.png" alt="Market Mate logo">
+      <span>Market Mate</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="markets.html">Markets</a>
+      <a href="producers.html">Producers</a>
+      <a href="seasonal.html">Seasonal</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="community.html">Community</a><a href="events.html">Events</a>
+    </div>
+
+    <a class="btn nav-cta" href="markets.html">Find a market</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <div class="page-intro seasonal-intro">
+    <div class="eyebrow">Eat with the seasons</div>
+    <h1>Seasonal Food</h1>
+    <p>
+      Discover what is in season, how to use it and where to find local produce.
+      Seasonal food can connect everyday meals with nearby growers, markets and the wider community.
+    </p>
+  </div>
+
+  <div class="seasonal-switcher">
+    <div class="tabs seasonal-tabs">
+      <button class="tab" data-season="spring">Spring</button>
+      <button class="tab" data-season="summer">Summer</button>
+      <button class="tab active" data-season="autumn">Autumn</button>
+      <button class="tab" data-season="winter">Winter</button>
+    </div>
+
+    <div class="season-summary" id="seasonSummary">
+      <span class="season-summary-label">Autumn</span>
+      <strong>September – November</strong>
+      <span>Comforting produce, orchard fruit and hearty greens.</span>
+    </div>
+  </div>
+
+  <section class="seasonal-produce-section">
+
+    <div class="section-title">
+      <div>
+        <h2>In season now</h2>
+        <p class="sub">
+          Choose a season to explore local produce, cooking ideas and nearby markets.
+        </p>
+      </div>
+    </div>
+
+    <div class="season-grid seasonal-card-grid" id="seasonGrid"></div>
+
+  </section>
+
+
+  <section class="seasonal-community-callout">
+
+    <div class="seasonal-community-copy">
+      <div class="eyebrow">Food connects people</div>
+      <h2>Shop local, cook together.</h2>
+      <p>
+        Seasonal eating is not only about ingredients. It can help people discover
+        nearby growers, support independent producers and share recipes with the community.
+      </p>
+
+      <div class="seasonal-community-actions">
+        <a class="btn" href="markets.html">Find local produce</a>
+        <a class="btn alt" href="recipes.html">Explore recipes</a>
+      </div>
+    </div>
+
+    <div class="seasonal-community-points">
+
+      <div class="seasonal-benefit">
+        <div class="seasonal-benefit-icon">🌱</div>
+        <div>
+          <b>Support local growers</b>
+          <span>Find producers and markets closer to home.</span>
+        </div>
+      </div>
+
+      <div class="seasonal-benefit">
+        <div class="seasonal-benefit-icon">🥕</div>
+        <div>
+          <b>Cook with what is available</b>
+          <span>Use seasonal produce as inspiration for meals.</span>
+        </div>
+      </div>
+
+      <div class="seasonal-benefit">
+        <div class="seasonal-benefit-icon">🤝</div>
+        <div>
+          <b>Share food knowledge</b>
+          <span>Discover recipes, traditions and ideas from others.</span>
+        </div>
+      </div>
+
+      <div class="seasonal-benefit">
+        <div class="seasonal-benefit-icon">♻️</div>
+        <div>
+          <b>Make thoughtful choices</b>
+          <span>Plan around produce that is naturally available.</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <b>Market Mate</b>
+  <p>Fresh food, local people, through the seasons.</p>
+</footer>
+
+<script src="script.js"></script><script src="pwa.js" defer></script>
+
+</body>
+</html>

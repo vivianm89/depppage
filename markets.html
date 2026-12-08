@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <title>Markets | Market Mate</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F4D3A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Market Mate"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png"></head>
+
+
+<body>
+
+  <!-- =========================
+       HEADER / NAVIGATION
+       ========================= -->
+
+  <header class="wrap">
+
+    <nav class="site-nav">
+
+      <a
+        class="brand"
+        href="index.html"
+      >
+
+        <img
+          src="market-mate-logo.png"
+          alt="Market Mate logo"
+        >
+
+        <span>
+          Market Mate
+        </span>
+
+      </a>
+
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open menu"
+        type="button"
+      >
+        ☰
+      </button>
+
+
+      <div class="links">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a
+          href="markets.html"
+          class="active"
+        >
+          Markets
+        </a>
+
+        <a href="producers.html">
+          Producers
+        </a>
+
+        <a href="seasonal.html">
+          Seasonal
+        </a>
+
+        <a href="recipes.html">
+          Recipes
+        </a>
+
+        <a href="community.html">Community</a>
+
+        <a href="events.html">Events</a>
+
+      </div>
+
+
+      <a
+        class="btn nav-cta"
+        href="markets.html"
+      >
+        Find a market
+      </a>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =========================
+       MAIN CONTENT
+       ========================= -->
+
+  <main class="wrap">
+
+
+    <!-- PAGE INTRO -->
+
+    <div class="page-intro">
+
+      <div class="eyebrow">
+        Find local food
+      </div>
+
+      <h1>
+        Markets
+      </h1>
+
+      <p>
+        Explore markets around Ireland, then open a market to see vendors, produce and photos.
+      </p>
+
+    </div>
+
+
+    <!-- =========================
+         FILTERS
+         ========================= -->
+
+    <div class="filters">
+
+      <input
+        class="search"
+        id="marketSearch"
+        type="text"
+        placeholder="Search markets or locations…"
+      >
+
+
+      <select
+        class="select"
+        id="marketDay"
+      >
+
+        <option value="">
+          Any day
+        </option>
+
+        <option value="Monday">
+          Monday
+        </option>
+
+        <option value="Tuesday">
+          Tuesday
+        </option>
+
+        <option value="Wednesday">
+          Wednesday
+        </option>
+
+        <option value="Thursday">
+          Thursday
+        </option>
+
+        <option value="Friday">
+          Friday
+        </option>
+
+        <option value="Saturday">
+          Saturday
+        </option>
+
+        <option value="Sunday">
+          Sunday
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- =========================
+         MARKET MAP + LIST
+         ========================= -->
+
+    <section class="market-layout">
+
+
+      <!-- MAP SIDE -->
+
+      <div class="map-card">
+
+        <div class="section-title">
+
+          <div>
+
+            <h2 style="font-size:34px;">
+              Around Ireland
+            </h2>
+
+            <p class="sub">
+              Tap a market pin to jump to it. Zoom in to explore Cork more easily.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- MAP CONTROLS -->
+
+        <div class="map-controls">
+
+          <button
+            type="button"
+            id="zoomIn"
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+
+          <button
+            type="button"
+            id="zoomOut"
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+
+          <button
+            type="button"
+            id="resetMap"
+          >
+            Reset
+          </button>
+
+        </div>
+
+
+        <!-- ZOOMABLE MAP -->
+
+        <div
+          class="map-viewport"
+          id="mapViewport"
+        >
+
+          <div
+            class="map-zoom-layer"
+            id="mapZoomLayer"
+          >
+
+            <div class="ireland-map">
+
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Ireland_map_blank.png"
+                alt="Map of Ireland"
+                class="ireland-map-image"
+              >
+
+              <!-- MARKET PINS CREATED IN SCRIPT.JS -->
+              <div id="mapPins"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <p class="map-credit">
+          Map image: Wikimedia Commons.
+        </p>
+
+      </div>
+
+
+      <!-- MARKET LIST SIDE -->
+
+      <div
+        class="list"
+        id="marketList"
+      ></div>
+
+
+    </section>
+
+
+    <!-- =========================
+         LOCAL SPECIALITY SHOPS
+         ========================= -->
+
+    <section>
+
+      <div class="section-title">
+
+        <div>
+
+          <h2>
+            Local speciality shops
+          </h2>
+
+          <p class="sub">
+            Useful places for ingredients and food that may not be available at every market.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="shop-grid"
+        id="localShopGrid"
+      ></div>
+
+    </section>
+
+
+    <!-- =========================
+         PROTOTYPE NOTICE
+         ========================= -->
+
+    <p class="notice">
+      Prototype information only. Replace example times, vendors and produce with your researched information before the final presentation.
+    </p>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+
+  <footer>
+
+    <b>
+      Market Mate
+    </b>
+
+    <p>
+      Find local food near you.
+    </p>
+
+  </footer>
+
+
+  <script src="script.js"></script><script src="pwa.js" defer></script>
+
+</body>
+
+</html>
